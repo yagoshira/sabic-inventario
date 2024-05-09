@@ -1,0 +1,120 @@
+<!-- <ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Controle HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="loginStep=='Login'">
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-title> Bem Vindo </ion-card-title>
+        <ion-card-subtitle>
+          Digite seu usuário e sua senha para acessar!
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="wrapform">
+          <ion-item color="light">
+            <ion-input placeholder="Usuário" [(ngModel)]="username">
+              <ion-icon slot="start" name="person-outline"></ion-icon>
+            </ion-input>
+          </ion-item>
+
+          <ion-item color="light">
+            <ion-input type="password" placeholder="Senha" [(ngModel)]="password">
+              <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+            </ion-input>
+          </ion-item>
+
+        </div>
+        <div class="sign-btn-wrap">
+          <ion-button  shape="round" fill="solid" class="sign-btn" (click)="login()" [disabled]="!username || !password">Entrar</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="ion-no-margin">
+      <img src="./assets/img/ceva_logo.png" width="300" />
+    </ion-card>
+  </div>
+  <div *ngIf="loginStep=='Password'">
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-subtitle>Digite sua nova senha! </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="wrapform">
+          <ion-item color="light">
+            <ion-input type="password"  placeholder="Nova Senha"   [(ngModel)]="newPassword" >
+              <ion-icon name="lock-closed-outline"></ion-icon>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="sign-btn-wrap">
+          <ion-button  shape="round" fill="solid"  class="sign-btn" (click)="updatePassword()"  [disabled]="!newPassword"  >Alterar Senha</ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="ion-no-margin">
+      <img src="./assets/img/ceva_logo.png" width="300" />
+    </ion-card>
+  </div>
+</ion-content> -->
+
+
+<ion-content [fullscreen]="true">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-buttons slot="end">
+        <!-- <ion-button color="light" (click)="gotoUnidade()" slot="end">
+          <ion-icon name="power-outline" title="Sair"></ion-icon>
+        </ion-button> -->
+      </ion-buttons>
+      <ion-title style="text-align: center;">Recebimento HELIBRAS</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div *ngIf="loginStep=='Login'" id="login-container">
+    <ion-item>
+      <ion-label position="floating">Usuário:</ion-label>
+      <ion-input type="text" [(ngModel)]="username" placeholder="Digite seu usuário"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Senha:</ion-label>
+      <ion-input type="password" [(ngModel)]="password" placeholder="Digite sua senha"></ion-input>
+    </ion-item>
+    <!-- <div id="recovery-pwd">
+      <ion-label position="floating">Esqueceu sua senha?</ion-label>
+    </div> -->
+    <ion-button expand="block" color="primary" id="login-button" (click)="login()"
+      [disabled]="!username || !password">Acessar</ion-button>
+  </div>
+
+  <div *ngIf="loginStep=='Password'" id="login-container">
+    <ion-item>
+      <ion-label position="floating">Primeiro acesso:</ion-label>
+      <ion-input [(ngModel)]="newPassword" type="text" placeholder="Digite sua nova senha!"> </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="primary" id="login-button" (click)="updatePassword()"
+      [disabled]="!newPassword">Alterar Senha</ion-button>
+  </div>
+
+  <div class="footer-img">
+    <ion-grid fixed="true">
+      <ion-row class="footer-img">
+        <ion-card>
+          <ion-footer>
+            <ion-row class="footer-row">
+              <ion-img src="https://cevalogsv.com/assets/img/ceva_logo.png" alt="CEVA"></ion-img>
+              <ion-img src="https://cevalogsv.com/assets/img/helibras.png" alt="MELI"></ion-img>
+            </ion-row>
+          </ion-footer>
+        </ion-card>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

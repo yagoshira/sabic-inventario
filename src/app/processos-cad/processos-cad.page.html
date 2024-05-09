@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="processos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Lacres</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-container">
+    <form #myForm="ngForm">
+      <ion-item class="form-item">
+        <div class="unidade-label">
+        <ion-label>UNIDADE</ion-label>
+      </div>
+        <ion-select [(ngModel)]="local" name="local" placeholder="Selecione uma unidade" required>
+          <ion-select-option value="ITAJUBA">ITAJUBA</ion-select-option>
+          <ion-select-option value="SAO PAULO">SAO PAULO</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label>LACRE</ion-label>
+        <ion-input [(ngModel)]="lacre" name="lacre" required placeholder="Digite o lacre" (ionInput)="updateValue($event, 'lacre')" [readonly]="readonly_pi"></ion-input>
+      </ion-item>
+
+      <ion-button (click)="save_data()" expand="full" class="form-button" [disabled]="!myForm.valid">{{value_button}}</ion-button>
+    </form>
+  </div>
+</ion-content>

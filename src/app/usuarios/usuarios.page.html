@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-button (click)="gotoHome()" fill="clear" slot="start">
+      <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <ion-title>Controle HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-card class="ion-no-margin">
+    <ion-card-header>
+      <ion-card-title>Usuários</ion-card-title>
+      <ion-card-subtitle>
+        Edite usuários ou crie um novo
+      </ion-card-subtitle>
+    </ion-card-header>
+    <div style="text-align: center; ">
+      <ion-button (click)="addUser()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card>
+  <div style="margin: 10px;"></div>
+  <ion-searchbar color="light" placeholder="Procurar" showcancelbutton="true"
+    (ionChange)="filterList($event)"></ion-searchbar>
+
+  <!-- <ion-list lines="full">
+    <ion-item *ngFor="let x of users" color="light">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>{{x.nome}}</ion-label>
+      <ion-button (click)="deleteUser(x)" color="danger">
+        <ion-icon color="light" name="trash-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="editUser(x)">
+        <ion-icon color="light" name="pencil-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list> -->
+
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+    <p class="loading-message">Carregando...</p>
+  </div>
+
+  <ion-grid class="ion-overflow-scroll">
+    <div class="table-wrapper">
+      <table #tableToExport>
+        <thead>
+          <tr class="header-row">
+            <th>Nome</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hover-row" *ngFor="let x of users">
+            <td>{{x.nome}}</td>
+            <td class="acoes">
+              <ion-button (click)="deleteUser(x)" color="danger">
+                <ion-icon color="light" name="trash-outline"></ion-icon>
+              </ion-button>
+
+              <ion-button (click)="editUser(x)">
+                <ion-icon color="light" name="pencil-outline"></ion-icon>
+              </ion-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ion-grid>
+
+</ion-content>

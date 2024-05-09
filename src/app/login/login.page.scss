@@ -1,0 +1,146 @@
+// ion-content {
+//     --ion-background-color: #e1eaf9 !important;
+//     text-align: center;
+//   }
+  
+//   ion-title {
+//     text-align: center;
+//   }
+  
+//   ion-card {
+//     --ion-backgroud-color: transparent;
+//     box-shadow: none !important;
+//   }
+  
+//   ion-card-subtitle {
+//     padding-top: 15px;
+//     font-size: 16px;
+//     color: #898585;
+//     text-align: center;
+//     font-weight: 200;
+//   }
+  
+//   ion-card-title {
+//     margin-top: 20px;
+//     font-size: 24px;
+//     color: #021d49;
+//     text-align: center;
+//     font-weight: 500;
+//   }
+  
+//   ion-item {
+//     color: #021d49 !important;
+//     --border-color: #737579;
+//     --highlight-color-focused: #1248a0 !important;
+//     --highlight-color-valid: #021d49;
+//     --padding-start: 0;
+//     --inner-padding-end: 0;
+//     font-size: 18px;
+  
+//     ion-select {
+//       color: #021d49;
+//       width: 100%;
+//     }
+  
+//     ion-icon {
+//       color: #021d49;
+//       padding-right: 6px;
+//       font-size: 20px;
+//     }
+    
+//   }
+  
+//   .wrapform {
+//     margin-top: 15px;
+//   }
+  
+//   .sign-btn-wrap {
+//     text-align: center;
+//     padding-top: 20px;
+//     .sign-btn {
+//       color: #faf6fa;
+//     }
+//   }
+  
+
+#container {
+  text-align: center;
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#container strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+#container p {
+  font-size: 16px;
+  line-height: 22px;
+
+  color: #8c8c8c;
+
+  margin: 0;
+}
+
+#container a {
+  text-decoration: none;
+}
+
+#login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+#logo {
+  width: 247px;
+  height: 40px;
+  flex-shrink: 0;
+
+}
+
+#sub-title {
+  text-align: right;
+}
+
+#recovery-pwd {
+  text-align: right;
+  width: 80%;
+  margin-bottom: 15px;
+  color: #1A1A27;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+ion-item {
+  width: 80%;
+  margin-bottom: 15px;
+  color: #1A1A27;
+}
+
+#login-button {
+  width: 80%;
+  margin-top: 20px;
+}
+
+.footer-row {
+  justify-content: center;
+
+  ion-img {
+    width: 100px;
+    height: 50px;
+    align-items: center;
+    padding-right: 3px;
+  }
+}
+
+.footer-img {
+  justify-content: center;
+}

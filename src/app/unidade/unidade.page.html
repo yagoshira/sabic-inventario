@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Controle HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- <div class="welcome-card" style="justify-content: center; display: flex">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title> Bem Vindo </ion-card-title>
+        <ion-card-subtitle> Escolha a unidade </ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+  </div>
+  <div style="display: flex; justify-content: center">
+    <ion-card (click)="goToLogin('atibaia')">
+      <img src="./assets/img/ceva_atibaia.png" />
+    </ion-card>
+  </div>
+  <div style="display: flex; justify-content: center">
+    <ion-card (click)="goToLogin('itajuba')">
+      <img src="./assets/img/ceva_itajuba.png" />
+    </ion-card>
+  </div>
+  <div style="display: flex; justify-content: center">
+    <ion-card (click)="goToLogin('sao_paulo')">
+      <img src="./assets/img/ceva_sao_paulo.png" />
+    </ion-card>
+  </div> -->
+
+  <ion-row>
+    <ion-row class="card" (click)="goToLogin(x.unidade)" *ngFor="let x of sites">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>
+            <img src="{{x.src}}" />
+          </ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+        </ion-card-content>
+      </ion-card>
+    </ion-row>
+  </ion-row>
+</ion-content>

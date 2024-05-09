@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Lacres HELIBRAS</ion-title>
+    <ion-button (click)="gotoProcessos()" fill="clear" slot="start">
+      <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div>
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-title>Status</ion-card-title>
+        <ion-card-subtitle>
+          Alterar Status do Processo
+        </ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+    <ion-list>
+      <div class="select-item">
+        <ion-item color="light">
+          <ion-select [(ngModel)]="status" placeholder="Status" (ionChange)="confirmSelection()">
+            <ion-select-option>UTILIZADO</ion-select-option>
+            <ion-select-option>INUTILIZADO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+      <div style="margin: 20px;"></div>
+      <div class="input-item">
+        <ion-item color="light">
+          <ion-label>Observação: </ion-label>
+          <ion-input [(ngModel)]="observation"></ion-input>
+        </ion-item>
+      </div>
+      <div class="sign-btn-wrap">
+        <ion-button id="login-button" expand="block" class="sign-btn" (click)="update()"  [disabled]="!observation || !(status === 'UTILIZADO' || status === 'INUTILIZADO')">Atualizar</ion-button>
+      </div>
+    </ion-list>
+  </div>
+</ion-content>

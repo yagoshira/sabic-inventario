@@ -1,0 +1,101 @@
+// ion-content{
+//   --ion-background-color:#E1EAF9 !important;
+//   text-align: center;
+// }
+
+// ion-title{
+//   text-align: center;
+// }
+
+// ion-item {
+//   --min-height: 80px;
+//   color: #021d49 !important;
+//   --border-color: #737579;
+//   --highlight-color-focused:#1248A0 !important;
+//   --highlight-color-valid: #021d49;
+//   --padding-start:0;
+//   font-size: 18px;
+
+//   ion-label {
+//     font-size: 26px;
+//     padding-left: 6px;
+//   }
+// }
+
+// ion-icon{
+//   color: #021d49;
+//   padding-right: 6px;
+//   padding-left: 10px;
+//   font-size: 25px;
+// }
+
+// .title {
+//   ion-label {
+//     font-size: 24px;
+//     padding-top: 20px;
+//   }
+// }
+
+
+// .wrapform{
+//   margin-top: 15px;
+
+// }
+
+// .sign-btn-wrap{
+//   text-align: center;
+//   padding-top: 20px;
+//   .sign-btn{
+//     color: #FAF6FA;
+//   }
+// }
+
+
+ion-title {
+  text-align: center;
+}
+
+
+ion-card-header.ios {
+  display: flex;
+  flex-flow: column-reverse;
+  text-align: center;
+
+}
+
+ion-row {
+  justify-content: center;
+  margin-top: 3px;
+}
+
+.card {
+  cursor: pointer;
+}
+
+ion-card {
+  height: 110px;
+  width: 300px;
+  background-color: transparent;
+  box-shadow: none;
+  text-align: left;
+  border: 1px solid;
+  border-radius: 8px;
+  color: #1248a0;
+  margin: 5px;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.card:hover ion-card {
+  box-shadow: 0 4px 8px rgba(102, 149, 238, 0.932);
+}
+
+ion-card-title,
+ion-card-subtitle {
+  text-align: center;
+  font-size: 20px;
+}
+
+ion-card-content {
+  text-align: center;
+  font-size: 30px;
+}

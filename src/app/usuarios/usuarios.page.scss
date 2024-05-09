@@ -1,0 +1,153 @@
+// ion-content {
+//     --ion-background-color: #e1eaf9 !important;
+//   }
+
+// ion-title {
+//   text-align: center;
+// }
+
+// ion-card {
+//   --ion-backgroud-color: transparent;
+//   box-shadow: none !important;
+// }
+
+// ion-card-subtitle {
+//   padding-top: 15px;
+//   font-size: 16px;
+//   color: #898585;
+//   text-align: center;
+//   font-weight: 200;
+// }
+
+// ion-card-title {
+//   margin-top: 20px;
+//   font-size: 24px;
+//   color: #021d49;
+//   text-align: center;
+//   font-weight: 500;
+// }
+
+// ion-item {
+//   color: #021d49 !important;
+//   --border-color: #737579;
+//   --highlight-color-focused: #1248a0 !important;
+//   --highlight-color-valid: #021d49;
+//   --padding-start: 0;
+//   --inner-padding-end: 0;
+//   font-size: 16px;
+
+//   ion-select {
+//     color: #021d49;
+//     width: 100%;
+//   }
+
+//   ion-icon {
+//     color: #021d49;
+//     padding-right: 6px;
+//     padding-left: 10px;
+//     font-size: 16px;
+//   }
+
+// }
+
+// .wrapform {
+//   margin-top: 15px;
+// }
+
+// .sign-btn-wrap {
+//   text-align: center;
+//   padding-top: 20px;
+
+//   .sign-btn {
+//     color: #faf6fa;
+//   }
+// }
+
+
+.ion-overflow-scroll {
+  overflow-x: auto;
+}
+
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.header-row th {
+  background-color: #ffffff;
+  font-weight: bold;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.valor {
+  text-align: center;
+}
+
+.ion-content-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+.export {
+  display: flex;
+  align-items: center;
+
+  span {
+    margin-right: 8px
+  }
+
+  img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    cursor: pointer;
+  }
+}
+
+.acoes {
+  width: 100px;
+}
+
+.hover-row {
+  transition: background-color 0.3s;
+}
+
+.hover-row:hover {
+  // background-color: #f5f5f5;
+  box-shadow: 0 4px 8px rgba(102, 149, 238, 0.932);
+}
+
+
+.acoes {
+  line-height: 20px;
+  /* Ajuste a altura da linha conforme necessário */
+}
+
+.acoes ion-button {
+  height: 25px;
+  /* Ajuste a altura dos botões conforme necessário */
+}

@@ -1,0 +1,101 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Lacres HELIBRAS</ion-title>
+    <ion-button (click)="gotoHome()" fill="clear" slot="start">
+      <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <ion-button (click)="logout()" fill="clear" slot="end">
+      <ion-icon color="light" name="power-outline" title="Sair"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="ion-no-margin">
+    <ion-card-header>
+      <ion-card-title>Lacres</ion-card-title>
+      <ion-card-subtitle>
+        Selecione uma linha para atualizar o status
+      </ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+  <ion-searchbar color="light" placeholder="Procurar" showcancelbutton="true"
+    (ionChange)="filterList($event)"></ion-searchbar>
+
+
+  <div class="import-button">
+    <ion-button size="small" fill="clear" (click)="openImportModal()">Importar Arquivo</ion-button>
+  </div>
+
+  <!-- <ion-list lines="full">
+    <ion-item color="light" (click)="goToStatus(x)" *ngFor="let x of processesList" detail>
+      <ion-button (click)="getLabel($event, x.piNf)" style="text-align: center;">
+        <ion-icon color="light" name="barcode-outline"></ion-icon>
+      </ion-button>
+
+      <div *ngIf="this.user.idCargo > 1">
+        <ion-button (click)="deleteProcess($event, x.piNf)" color="danger">
+          <ion-icon color="light" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+      <ion-button (click)="goToEmail($event, x.piNf)">
+        <ion-icon color="light" name="mail"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToEdit(x)">
+        <ion-icon color="light" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-label text-wrap>Processo: {{x.piNf}}</ion-label>
+      <ion-label text-wrap>Status: {{x.status}}</ion-label>
+    </ion-item>
+  </ion-list> -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+    <p class="loading-message">Carregando...</p>
+  </div>
+
+  <ion-grid class="ion-overflow-scroll">
+    <div class="table-wrapper">
+      <table #tableToExport>
+        <thead>
+          <tr class="header-row">
+            <th>Unidade</th>
+            <th>Lacre</th>
+            <th>Status</th>
+            <th>Data</th>
+            <th>Observação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hover-row" (click)="goToStatus(x)" *ngFor="let x of processesList">
+            <td>{{x.local}}</td>
+            <td>{{x.lacre}}</td>
+            <td>{{x.status}}</td>
+            <td>{{ x.data_evento | date: 'dd/MM/yyyy' }}</td>
+            <td>{{x.observacao}}</td>
+            <td class="acoes">
+              <ion-button (click)="deleteProcess($event, x.lacre)" color="danger" size="small">
+                <ion-icon color="light" name="trash-outline"></ion-icon>
+              </ion-button>
+
+              <ion-button (click)="goToEdit(x)" size="small">
+                <ion-icon color="light" name="create-outline"></ion-icon>
+              </ion-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ion-grid>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button>
+      <ion-icon name="chevron-up-circle"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="goToprocessos_cad()">
+        <ion-icon name="add">Cadastrar Processo</ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>
