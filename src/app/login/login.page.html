@@ -66,16 +66,19 @@
 
 
 <ion-content [fullscreen]="true">
-  <ion-header>
-    <ion-toolbar color="primary">
-      <ion-buttons slot="end">
-        <!-- <ion-button color="light" (click)="gotoUnidade()" slot="end">
-          <ion-icon name="power-outline" title="Sair"></ion-icon>
-        </ion-button> -->
-      </ion-buttons>
-      <ion-title style="text-align: center;">Recebimento HELIBRAS</ion-title>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large"></ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <div id="login-container">
+    <div class="logo-img">
+      <img src="https://cevalogsv.com/assets/img/helibras-lacres.png" alt="Logo" id="logo">
+      <div id="sub-title">
+      </div>
+    </div>
+    </div>
 
   <div *ngIf="loginStep=='Login'" id="login-container">
     <ion-item>

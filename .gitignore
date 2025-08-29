@@ -5,7 +5,7 @@
 *.sw[mnpcod]
 .tmp
 *.tmp
-*.tmp.*
+.tmp.
 *.sublime-project
 *.sublime-workspace
 .DS_Store

@@ -1,0 +1,28 @@
+.table-container {
+    overflow-x: auto; // Permite rolagem horizontal se necessário
+    max-width: 100%; // Limita a largura da tabela ao tamanho da tela
+  }
+  
+  table {
+    width: 100%; // A tabela ocupa 100% da largura do contêiner
+    border-collapse: collapse; // Remove espaços entre as células
+  }
+  
+  th, td {
+    padding: 8px; // Espaçamento interno das células
+    text-align: center; // Centraliza o texto
+    border: 1px solid #000000; // Adiciona bordas às células
+  }
+  
+  .header-cell {
+    background-color: #3b98fc; // Azul para os cabeçalhos
+    color: white; // Texto branco para contraste
+  }
+  
+  .empty-cell {
+    background-color: #65eb84; // Verde para células vazias
+  }
+  
+  .occupied-cell {
+    background-color: #fa6c7a; // Vermelho para células ocupadas
+  }

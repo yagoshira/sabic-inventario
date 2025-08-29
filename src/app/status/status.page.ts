@@ -56,20 +56,6 @@ export class StatusPage implements OnInit {
     const { role } = await alert.onDidDismiss();
   }
 
-  async receive() {
-
-    var request = { lacre: this.process.lacre, user: this.user.usuario }
-
-    await this.controlService.receive(this.unidade,request)
-    this.sendEmail();
-    let navigationExtra: NavigationExtras = {
-      replaceUrl: true
-    }
-
-    this.process = null
-
-    this.router.navigate(['processos'], navigationExtra)
-  }
 
   async update() {
 
@@ -80,7 +66,7 @@ export class StatusPage implements OnInit {
 
         await this.controlService.updateStatus(this.unidade, request)
 
-        this.sendEmail()
+        // this.sendEmail()
         await this.presentAlert('SUCESSO!', 'Status atualizado!')
 
         let navigationExtra: NavigationExtras = {
@@ -101,7 +87,7 @@ export class StatusPage implements OnInit {
 
       await this.controlService.updateStatus(this.unidade, request)
 
-      this.sendEmail();
+      // this.sendEmail();
 
       let navigationExtra: NavigationExtras = {
         replaceUrl: true
@@ -112,22 +98,22 @@ export class StatusPage implements OnInit {
     }
   }
 
-  async sendEmail() {
-    if (this.process != null) {
-      var response = await this.controlService.sendEmail(this.unidade, this.process.lacre);
-      if (response == 'SUCCESS') {
-        this.presentAlert('Secesso', 'Email enviado com sucesso.')
-      } else {
-        this.presentAlert('Erro', 'Não foi possível enviar o(s) emails.')
-      }
-    }
-  }
+  // async sendEmail() {
+  //   if (this.process != null) {
+  //     var response = await this.controlService.sendEmail(this.unidade, this.process.lacre);
+  //     if (response == 'SUCCESS') {
+  //       this.presentAlert('Secesso', 'Email enviado com sucesso.')
+  //     } else {
+  //       this.presentAlert('Erro', 'Não foi possível enviar o(s) emails.')
+  //     }
+  //   }
+  // }
 
   async addObs() {
     var request = { lacre: this.process.lacre, status: 'PREVISTO', user: this.user.usuario, observation: this.observation }
 
     await this.controlService.updateStatus(this.unidade, request)
-    this.sendEmail();
+    // this.sendEmail();
     await this.presentAlert('SUCESSO!', 'Observação adicionada com sucesso!')
 
     this.observation = null

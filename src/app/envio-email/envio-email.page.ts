@@ -36,7 +36,9 @@ export class EnvioEmailPage implements OnInit {
     this.user = this.sharedDataService.getUser();
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+    this.getEmailAll()
+   }
 
   ionViewWillEnter() {
     this.unidade = localStorage.getItem('unidade');
@@ -67,24 +69,11 @@ export class EnvioEmailPage implements OnInit {
     this.emailBackup = this.email;
   }
   async getEmailAll() {
-    this.email = await this.controlService.getEmailAll(this.unidade);
+    this.email = await this.controlService.getEmailAll();
     this.emailBackup = this.email;
   }
 
   async cadEmail() {
-    if (this.data != 0) {
-      if (this.data == '' || this.insertEmail == null) {
-        alert('Insira um email válido')
-      } else {
-        var response = await this.controlService.cadEmail(this.unidade, this.data, this.insertEmail);
-
-        if (response == 'EXIST') {
-          this.presentAlert('AVISO!', 'Email já cadastrado!')
-        } else {
-          this.getEmail();
-        }
-      }
-    } else {
       if (this.insertEmail == null) {
         alert('Insira um email válido')
       } else {
@@ -94,10 +83,11 @@ export class EnvioEmailPage implements OnInit {
           this.presentAlert('AVISO!', 'Email já cadastrado!')
         } else {
           this.getEmailAll();
+          this.insertEmail = '';
         }
       }
     }
-  }
+
   async deleteEmail(id) {
     if (this.data != 0){
       await this.controlService.deleteEmail(this.unidade, id, this.data)
@@ -106,6 +96,10 @@ export class EnvioEmailPage implements OnInit {
       await this.controlService.deleteEmail(this.unidade, id,'')
       this.getEmailAll()
     }
+  }
+
+    async gotoHome() {
+    this.router.navigate(['home']);
   }
 }
 

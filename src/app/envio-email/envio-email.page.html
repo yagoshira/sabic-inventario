@@ -1,10 +1,10 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button>
-      </ion-back-button>
+    <ion-button (click)="gotoHome()" fill="clear" slot="start">
+      <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+    </ion-button>
     </ion-buttons>
-    <ion-title>Controle HELIBRAS - </ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,9 +12,9 @@
   <div>
     <ion-card class="ion-no-margin">
       <ion-card-header>
-        <ion-card-title> Processo PI/NF - {{data}}</ion-card-title>
+        <ion-card-title> Cadastro de Email</ion-card-title>
         <ion-card-subtitle>
-          Entre com os contatos que deseja informar o status do processo
+          Entre com os contatos que deseja receber o excel.
         </ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>

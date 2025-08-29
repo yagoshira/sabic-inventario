@@ -89,7 +89,6 @@ export class ProcessosCadPage implements OnInit {
     const { role } = await alert.onDidDismiss();
   }
   async save_data() {
-    // var nomeUser = {nome: this.user.nome}
     if (this.unidade == undefined) {
       this.tosted();
       return;
@@ -97,7 +96,7 @@ export class ProcessosCadPage implements OnInit {
     if (this.value_button === 'CADASTRAR') {
       this.json = {
           insert: true,
-          usuario: this.user.nome, // Usa o encadeamento opcional para lidar com casos em que `user` pode ser `null` ou `undefined`.
+          usuario: this.user.nome, 
           local: this.local.toUpperCase(),
           lacre: this.lacre.toLocaleUpperCase()
       }

@@ -1,66 +1,4 @@
-// ion-content {
-//     --ion-background-color: #e1eaf9 !important;
-//     text-align: center;
-//   }
-  
-//   ion-title {
-//     text-align: center;
-//   }
-  
-//   ion-card {
-//     --ion-backgroud-color: transparent;
-//     box-shadow: none !important;
-//   }
-  
-//   ion-card-subtitle {
-//     padding-top: 15px;
-//     font-size: 16px;
-//     color: #898585;
-//     text-align: center;
-//     font-weight: 200;
-//   }
-  
-//   ion-card-title {
-//     margin-top: 20px;
-//     font-size: 24px;
-//     color: #021d49;
-//     text-align: center;
-//     font-weight: 500;
-//   }
-  
-//   ion-item {
-//     color: #021d49 !important;
-//     --border-color: #737579;
-//     --highlight-color-focused: #1248a0 !important;
-//     --highlight-color-valid: #021d49;
-//     --padding-start: 0;
-//     --inner-padding-end: 0;
-//     font-size: 18px;
-  
-//     ion-select {
-//       color: #021d49;
-//       width: 100%;
-//     }
-  
-//     ion-icon {
-//       color: #021d49;
-//       padding-right: 6px;
-//       font-size: 20px;
-//     }
-    
-//   }
-  
-//   .wrapform {
-//     margin-top: 15px;
-//   }
-  
-//   .sign-btn-wrap {
-//     text-align: center;
-//     padding-top: 20px;
-//     .sign-btn {
-//       color: #faf6fa;
-//     }
-//   }
+
   
 
 #container {
@@ -99,12 +37,6 @@
   margin-top: 100px;
 }
 
-#logo {
-  width: 247px;
-  height: 40px;
-  flex-shrink: 0;
-
-}
 
 #sub-title {
   text-align: right;
@@ -143,4 +75,11 @@ ion-item {
 
 .footer-img {
   justify-content: center;
+}
+
+#logo {
+  width: 100%;
+  height: 100px;
+  flex-shrink: 0;
+
 }

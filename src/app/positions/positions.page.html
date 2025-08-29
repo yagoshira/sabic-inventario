@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="list" slot="start"></ion-icon>
+      Todas as Posições
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="filterEmpty()">
+        <ion-icon name="funnel" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-searchbar 
+    [(ngModel)]="searchTerm"
+    (ionChange)="filterPositions()"
+    placeholder="Buscar posição ou material"
+    animated
+    debounce="300">
+  </ion-searchbar>
+
+  <ion-list lines="full">
+    <ion-item *ngFor="let pos of filteredPositions" [class.empty-item]="pos.isEmpty">
+      <ion-label>
+        <h2>{{ pos.storageBin }}</h2>
+        <p *ngIf="!pos.isEmpty">Material: {{ pos.material }}</p>
+        <p *ngIf="pos.isEmpty" class="empty-label">DISPONÍVEL</p>
+      </ion-label>
+      
+      <ion-badge slot="end" [color]="pos.isEmpty ? 'success' : 'danger'">
+        {{ pos.isEmpty ? 'Livre' : 'Ocupada' }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="filteredPositions.length === 0" class="empty-list">
+    <ion-icon name="search" color="medium"></ion-icon>
+    <p>Nenhuma posição encontrada</p>
+  </div>
+</ion-content>

@@ -1,38 +1,50 @@
-/* Estilização do contêiner do formulário */
-.form-container {
-  margin: 20px;
+ion-content {
+  --background: #f0f2f5; /* Fundo claro para contraste */
   padding: 20px;
-  border-radius: 10px;
-  background-color: #f0f0f0;
 }
 
-/* Estilo dos itens do formulário */
-.form-item {
-  margin-bottom: 15px; /* Espaçamento entre itens */
-  border-radius: 5px;
+
+.form-container {
+  max-width: 600px;
+  margin: auto;
+  margin-top: 3% !important;
   background-color: #ffffff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Sombra mais pronunciada */
 }
 
-/* Ajuste de alinhamento para os itens do formulário */
-ion-item {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center; /* Centraliza verticalmente os itens */
-  padding: 0; /* Remove padding extra */
+.input-item {
+  margin-bottom: 16px;
+  --background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra leve */
 }
 
-/* Estilo dos rótulos */
 ion-label {
-  flex-shrink: 0; /* Não permite que o rótulo encolha */
-  margin-right: 5px; /* Espaçamento entre rótulo e campo */
+  font-size: 14px;
+  color: #333; /* Cor mais escura para contraste */
   font-weight: bold;
 }
 
-/* Estilo dos campos de entrada */
-ion-input, ion-select {
-  flex-grow: 1; /* Permite que os campos ocupem o restante do espaço */
-  padding-left: 5px; /* Pequeno padding à esquerda */
-  border-radius: 5px;
-  border: 1px solid #ccc;
+ion-select,
+ion-input {
+  font-size: 16px;
+  color: #4a4a4a;
+}
+
+.submit-button {
+  --background: linear-gradient(45deg, #4caf50, #2e7d32); /* Gradiente para efeito moderno */
+  --color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Sombra mais pronunciada */
+  font-weight: bold;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+}
+
+.submit-button:hover {
+  --background: linear-gradient(45deg, #66bb6a, #388e3c);
 }
